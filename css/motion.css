@@ -1,0 +1,81 @@
+/* CareConnect motion: short feedback for navigation and actions. */
+main.motion-enter{animation:care-page-in .36s cubic-bezier(.18,.75,.22,1)}
+@keyframes care-page-in{
+  from{opacity:.5;transform:translateY(16px)}
+  to{opacity:1;transform:none}
+}
+.header-account .popover:not(.hide){animation:care-menu-in .26s var(--ease);transform-origin:top right}
+@keyframes care-menu-in{
+  from{opacity:0;transform:translateY(-8px) scale(.96)}
+  to{opacity:1;transform:none}
+}
+.modal-back{animation:care-backdrop-in .18s ease}
+.modal-back .modal{animation:care-dialog-in .30s var(--ease)}
+@keyframes care-backdrop-in{from{background-color:transparent}to{background-color:rgba(52,67,61,.45)}}
+@keyframes care-dialog-in{
+  from{opacity:.75;transform:translateY(14px) scale(.97)}
+  to{opacity:1;transform:none}
+}
+main.motion-enter .ring .fill{
+  animation:care-score-in .75s var(--ease);
+  transition:none
+}
+@keyframes care-score-in{
+  from{stroke-dasharray:0 1000}
+  to{stroke-dasharray:var(--ring-dash)}
+}
+@media(prefers-reduced-motion:reduce){
+  main.motion-enter,.header-account .popover:not(.hide),.modal-back,.modal-back .modal,
+  main.motion-enter .ring .fill{animation:none!important;transition:none!important}
+}
+
+/* The header keeps its layout height while its surface follows scroll progress. */
+.header,.header.is-scrolled,.header.header-landing,.header.header-landing.is-scrolled{
+  --nav-progress:0;--nav-shrink:0px;
+  display:block;width:100%;max-width:none;height:auto;min-height:var(--header);
+  margin:0;padding:calc(8px * var(--nav-progress)) 0 0;
+  border:0;border-radius:0;background:transparent;box-shadow:none;
+  backdrop-filter:none;transition:none
+}
+.header .header-inner,.header.is-scrolled .header-inner,
+.header.header-landing .header-inner,.header.header-landing.is-scrolled .header-inner{
+  width:calc(100% - var(--nav-shrink));margin:0 auto;
+  min-height:calc(var(--header) - 2px - 8px * var(--nav-progress));
+  padding:0 clamp(16px,3vw,32px);gap:calc(16px - 6px * var(--nav-progress));
+  border:1px solid rgba(220,228,222,calc(.5 + .4 * var(--nav-progress)));
+  border-radius:calc(32px * var(--nav-progress));
+  background-color:rgb(255 calc(249 + 6 * var(--nav-progress)) calc(243 + 12 * var(--nav-progress)) / .96);
+  box-shadow:0 calc(10px * var(--nav-progress)) calc(34px * var(--nav-progress)) rgba(32,54,47,calc(.12 * var(--nav-progress)));
+  backdrop-filter:saturate(1.2) blur(12px);transition:none
+}
+.header .logo{font-size:calc(1.15rem - .08rem * var(--nav-progress))}
+.header .brand-mark{
+  width:calc(38px - 4px * var(--nav-progress));height:calc(38px - 4px * var(--nav-progress));
+  border-radius:calc(12px - 2px * var(--nav-progress))
+}
+@container (max-width:1260px){
+  .header.header-landing .header-inner,.header.header-landing.is-scrolled .header-inner{
+    flex-wrap:wrap;padding-block:6px
+  }
+  .header.header-landing .topnav{
+    order:5;flex:1 0 100%;justify-content:center;
+    padding-top:5px;border-top:1px solid var(--divider)
+  }
+}
+@media(max-width:767px){
+  .header,.header.is-scrolled,.header.header-landing,.header.header-landing.is-scrolled{
+    min-height:54px;padding:calc(6px * var(--nav-progress)) 0 0
+  }
+  .header .header-inner,.header.is-scrolled .header-inner,
+  .header.header-landing .header-inner,.header.header-landing.is-scrolled .header-inner{
+    min-height:calc(52px - 6px * var(--nav-progress));padding:0 9px;
+    gap:7px;flex-wrap:nowrap
+  }
+  .header .logo{font-size:calc(1rem - .04rem * var(--nav-progress))}
+  .header .brand-mark{
+    width:calc(34px - 3px * var(--nav-progress));height:calc(34px - 3px * var(--nav-progress))
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .header .header-inner,.header .brand-mark,.header .logo{transition:none!important}
+}

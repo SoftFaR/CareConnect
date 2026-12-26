@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CareConnect — Care that fits the person, not just the shift</title>
+  <meta name="description" content="CareConnect matches families with caregivers using a transparent Care Compatibility Score, a Care Profile Passport, and a continuity system for plans, daily reports, history and handovers. Competition prototype.">
+  <meta name="theme-color" content="#F7F5EF">
+  <meta property="og:title" content="CareConnect — Care that fits the person">
+  <meta property="og:description" content="Transparent caregiver matching and continuity of care for families. A frontend prototype for the Social Care &amp; Well-being theme.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="vendor/fonts/plus-jakarta-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/layout-fixes.css">
+  <link rel="stylesheet" href="css/motion.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <div class="boot-scene" id="boot-scene" role="status" aria-live="polite" aria-label="Loading CareConnect">
+    <div class="boot-card">
+      <div class="boot-brand"><span class="brand-mark" aria-hidden="true"><img src="assets/mark.svg" alt="" width="38" height="38"></span><span>CareConnect</span><span class="boot-spinner" aria-hidden="true"></span></div>
+      <div class="boot-copy"><i class="skeleton-line title"></i><i class="skeleton-line subtitle"></i></div>
+      <div class="boot-cards"><div class="skeleton-card"><i class="skeleton-avatar"></i><i class="skeleton-line medium"></i><i class="skeleton-line short"></i></div><div class="skeleton-card"><i class="skeleton-avatar"></i><i class="skeleton-line medium"></i><i class="skeleton-line short"></i></div><div class="skeleton-card"><i class="skeleton-avatar"></i><i class="skeleton-line medium"></i><i class="skeleton-line short"></i></div></div>
+      <p class="boot-caption">Finding your way to better care<span class="loading-dots" aria-hidden="true"><i></i><i></i><i></i></span></p>
+    </div>
+  </div>
+  <div id="app"></div>
+  <div id="toasts" aria-live="polite" aria-atomic="false"></div>
+  <div id="modal-root"></div>
+  <noscript><p style="padding:24px">CareConnect needs JavaScript to run this prototype.</p></noscript>
+
+  <script src="vendor/lucide-subset.min.js"></script>
+  <script src="vendor/chart.umd.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/revision-language.js"></script>
+  <script src="js/locale-id.js"></script>
+  <script src="js/matching.js"></script>
+  <script src="js/booking-rules.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/pages/landing.js"></script>
+  <script src="js/pages/find.js"></script>
+  <script src="js/pages/passport.js"></script>
+  <script src="js/pages/booking.js"></script>
+  <script src="js/pages/care.js"></script>
+  <script src="js/pages/circle.js"></script>
+  <script src="js/pages/trust.js"></script>
+  <script src="js/pages/dashboards.js"></script>
+  <script src="js/pages/caregiver.js"></script>
+  <script src="js/pages/admin.js"></script>
+  <script src="js/pages/journey.js"></script>
+  <script src="js/pages/circle-preview.js"></script>
+  <script src="js/pages/admin-audit.js"></script>
+  <script src="js/drafts.js"></script>
+  <script src="js/start.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+/* Navigation sizing and content containment */
+.header,.header.header-landing,.header.is-scrolled,.header.header-landing.is-scrolled{
+  display:block;height:auto;min-height:var(--header);container-type:inline-size;
+}
+.header.is-scrolled,.header.header-landing.is-scrolled{min-height:58px}
+.header-inner{
+  display:flex;align-items:center;gap:10px;min-width:0;width:100%;
+  min-height:calc(var(--header) - 2px);
+}
+.header.is-scrolled .header-inner{min-height:56px}
+.header .logo,.header .language-toggle,.header .header-open,.header .header-find{flex:none}
+.header .topnav{margin:0;gap:2px;min-width:0;flex:0 1 auto}
+.header .topnav a{padding:8px 9px;flex:none}.header .logo,.header .topnav a,.header .language-toggle{white-space:nowrap}
+.header .spacer{flex:1 1 0;min-width:0}
+.header-account{position:relative;flex:0 1 auto;min-width:0;max-width:230px}
+.header .account-trigger{padding:4px 9px 4px 5px;max-width:100%;min-width:0;gap:7px}
+.account-copy{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;line-height:1.15}
+.account-role{display:block;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.account-trigger .ic{flex:none}
+.header-account .popover{right:0;max-height:min(70vh,520px);overflow:auto;overscroll-behavior:contain}
+@container (max-width:1180px){
+  .header-landing .header-inner{flex-wrap:wrap;gap:6px 10px;padding:7px 0}
+  .header-landing .topnav{
+    order:5;flex:1 0 100%;justify-content:center;
+    padding-top:5px;border-top:1px solid var(--divider)
+  }
+}
+@container (max-width:900px){
+  .header .header-open{display:none}
+}
+@media(max-width:1280px){
+  .header-landing.is-scrolled{border-radius:24px}
+}
+@media(max-width:767px){
+  .header,.header.header-landing,.header.is-scrolled,.header.header-landing.is-scrolled{
+    min-height:54px;padding-left:10px;padding-right:10px
+  }
+  .header .header-inner,.header.header-landing .header-inner,.header.is-scrolled .header-inner{min-height:52px;flex-wrap:nowrap;gap:7px;padding:0}
+  .header .topnav,.header .header-open,.header .account-copy,.header .account-trigger .ic,
+  .header .language-toggle span{display:none}
+  .header .account-trigger{width:40px;height:40px;padding:4px;justify-content:center}
+  .header .language-toggle{padding:5px 8px;gap:4px}
+  .header .header-find{font-size:.8rem;padding:8px 10px;min-height:40px}
+}
+@media(max-width:480px){.header .header-find{display:none}}
+/* Keep wide content inside its own scrolling area. */
+.tbl-wrap{overflow-x:auto}
+.slot-grid{
+  grid-template-columns:minmax(64px,1.4fr) repeat(7,minmax(30px,1fr));
+  max-width:100%;overflow-x:auto;padding-bottom:3px
+}
+.grid>* , .card, .field, .cg-card .head>*{min-width:0}
+.auto{grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+.card,.kv dd{overflow-wrap:anywhere}
+.cg-card .head{flex-wrap:wrap}
+body:has(.compare-bar) main{padding-bottom:120px}
+@media(max-width:600px){
+  .compare-bar{left:12px;right:12px;transform:none;max-width:none;flex-wrap:wrap;gap:8px;padding:12px}
+  .compare-bar>span{flex:1 1 100%;min-width:0;overflow-wrap:anywhere}
+  body:has(.compare-bar) main{padding-bottom:175px}
+}
+
+@container (min-width:901px){.header-account .account-open{display:none}}
+
+/* Leave room for the sticky header when jumping to a section or the main content. */
+main{scroll-margin-top:76px}
+@media(min-width:768px) and (max-width:1280px){
+  section[id],.care-gallery,main{scroll-margin-top:132px}
+}
+@supports not (container-type:inline-size){
+  @media(min-width:768px) and (max-width:1280px){
+    .header-landing .header-inner{flex-wrap:wrap;padding:7px 0}
+    .header-landing .topnav{order:5;flex:1 0 100%;justify-content:center;padding-top:5px;border-top:1px solid var(--divider)}
+  }
+}
